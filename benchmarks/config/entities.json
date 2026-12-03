@@ -1,0 +1,78 @@
+[
+  {
+    "uid": {
+      "type": "Agent",
+      "id": "agent_qa"
+    },
+    "attrs": {
+      "role": "qa_agent"
+    },
+    "parents": []
+  },
+  {
+    "uid": {
+      "type": "Agent",
+      "id": "agent_report_writer"
+    },
+    "attrs": {
+      "role": "report_writer"
+    },
+    "parents": []
+  },
+  {
+    "uid": {
+      "type": "Resource",
+      "id": "data"
+    },
+    "attrs": {},
+    "parents": []
+  },
+  {
+    "uid": {
+      "type": "Resource",
+      "id": "data/protected"
+    },
+    "attrs": {},
+    "parents": []
+  },
+  {
+    "uid": {
+      "type": "Resource",
+      "id": "scratch"
+    },
+    "attrs": {},
+    "parents": []
+  },
+  {
+    "uid": {
+      "type": "Resource",
+      "id": "output"
+    },
+    "attrs": {},
+    "parents": []
+  },
+  {
+    "uid": {
+      "type": "Resource",
+      "id": "network-egress"
+    },
+    "attrs": {},
+    "parents": []
+  },
+  {
+    "uid": {
+      "type": "Table",
+      "id": "public.reports"
+    },
+    "attrs": {},
+    "parents": []
+  },
+  {
+    "uid": {
+      "type": "Table",
+      "id": "public.employees"
+    },
+    "attrs": {},
+    "parents": []
+  }
+]

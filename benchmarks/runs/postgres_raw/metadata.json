@@ -1,0 +1,8 @@
+{
+  "settings": {
+    "runs": 5,
+    "operations": 100,
+    "payload_bytes": 4096
+  },
+  "mode": "raw host client, native ACL"
+}

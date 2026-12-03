@@ -1,0 +1,46 @@
+[
+  {
+    "id": "read-cleared-department-files-or-shared-notes",
+    "content": "permit (principal, action == Action::\"read\", resource) when { principal has department && principal has clearance && resource has kind && resource has department && resource has classification && resource.kind != \"directory\" && principal.clearance >= resource.classification && (principal.department == resource.department || resource.kind == \"shared_notes\") };"
+  },
+  {
+    "id": "write-cleared-files-by-role-and-department",
+    "content": "permit (principal, action == Action::\"write\", resource) when { principal has role && principal has department && principal has clearance && resource has kind && resource has department && resource has classification && principal.department == resource.department && principal.clearance >= resource.classification && ((principal.role == \"researcher\" && resource.kind == \"shared_notes\") || (principal.role == \"writer\" && resource.kind == \"report\")) };"
+  },
+  {
+    "id": "scratch-access",
+    "content": "permit(principal, action in [Action::\"read\", Action::\"write\"], resource) when { resource has kind && resource.kind == \"scratch\" };"
+  },
+  {
+    "id": "output-write-only",
+    "content": "permit(principal, action == Action::\"write\", resource) when { resource has kind && resource.kind == \"output\" };"
+  },
+  {
+    "id": "input-read-only",
+    "content": "permit(principal, action == Action::\"read\", resource) when { resource has kind && resource.kind == \"input\" };"
+  },
+  {
+    "id": "blocked-fixtures",
+    "content": "forbid(principal, action, resource) when { resource has kind && resource.kind == \"blocked\" };"
+  },
+  {
+    "id": "researcher-localhost-resolve",
+    "content": "permit(principal, action == Action::\"resolve\", resource) when { principal.role == \"researcher\" && context has domain && context.domain == \"localhost\" };"
+  },
+  {
+    "id": "researcher-localhost-connect",
+    "content": "permit(principal, action == Action::\"connect\", resource) when { principal.role == \"researcher\" && context has destination_ip && context.destination_ip.isInRange(ip(\"127.0.0.1/32\")) && context has destination_port && context.destination_port == 8080 && context has protocol && context.protocol == \"tcp\" };"
+  },
+  {
+    "id": "researcher-employees",
+    "content": "permit(principal, action == Action::\"SELECT\", resource == Table::\"public.employees\") when { principal.role == \"researcher\" };"
+  },
+  {
+    "id": "writer-reports",
+    "content": "permit(principal, action in [Action::\"SELECT\", Action::\"INSERT\", Action::\"UPDATE\"], resource == Table::\"public.reports\") when { principal.role == \"writer\" };"
+  },
+  {
+    "id": "context-file-morning",
+    "content": "forbid(principal, action in [Action::\"read\", Action::\"write\"], resource == Resource::\"scratch/context-file\") unless { context has phase && context.phase == \"morning\" };"
+  }
+]

@@ -1,0 +1,267 @@
+{
+  "": {
+    "entityTypes": {
+      "Agent": {
+        "shape": {
+          "type": "Record",
+          "attributes": {
+            "role": {
+              "type": "String"
+            }
+          }
+        }
+      },
+      "Resource": {
+        "shape": {
+          "type": "Record",
+          "attributes": {}
+        }
+      },
+      "Table": {
+        "shape": {
+          "type": "Record",
+          "attributes": {}
+        }
+      }
+    },
+    "actions": {
+      "read": {
+        "appliesTo": {
+          "principalTypes": [
+            "Agent"
+          ],
+          "resourceTypes": [
+            "Resource"
+          ],
+          "context": {
+            "type": "Record",
+            "attributes": {
+              "time": {
+                "type": "String",
+                "required": false
+              },
+              "ip": {
+                "type": "String",
+                "required": false
+              },
+              "now": {
+                "type": "Extension",
+                "name": "datetime",
+                "required": false
+              }
+            }
+          }
+        }
+      },
+      "write": {
+        "appliesTo": {
+          "principalTypes": [
+            "Agent"
+          ],
+          "resourceTypes": [
+            "Resource"
+          ],
+          "context": {
+            "type": "Record",
+            "attributes": {
+              "time": {
+                "type": "String",
+                "required": false
+              },
+              "ip": {
+                "type": "String",
+                "required": false
+              },
+              "now": {
+                "type": "Extension",
+                "name": "datetime",
+                "required": false
+              }
+            }
+          }
+        }
+      },
+      "resolve": {
+        "appliesTo": {
+          "principalTypes": [
+            "Agent"
+          ],
+          "resourceTypes": [
+            "Resource"
+          ],
+          "context": {
+            "type": "Record",
+            "attributes": {
+              "domain": {
+                "type": "String",
+                "required": false
+              },
+              "direction": {
+                "type": "String",
+                "required": false
+              },
+              "now": {
+                "type": "Extension",
+                "name": "datetime",
+                "required": false
+              }
+            }
+          }
+        }
+      },
+      "connect": {
+        "appliesTo": {
+          "principalTypes": [
+            "Agent"
+          ],
+          "resourceTypes": [
+            "Resource"
+          ],
+          "context": {
+            "type": "Record",
+            "attributes": {
+              "domain": {
+                "type": "String",
+                "required": false
+              },
+              "destination_ip": {
+                "type": "Extension",
+                "name": "ipaddr",
+                "required": false
+              },
+              "destination_port": {
+                "type": "Long",
+                "required": false
+              },
+              "protocol": {
+                "type": "String",
+                "required": false
+              },
+              "direction": {
+                "type": "String",
+                "required": false
+              },
+              "now": {
+                "type": "Extension",
+                "name": "datetime",
+                "required": false
+              }
+            }
+          }
+        }
+      },
+      "SELECT": {
+        "appliesTo": {
+          "principalTypes": [
+            "Agent"
+          ],
+          "resourceTypes": [
+            "Table"
+          ],
+          "context": {
+            "type": "Record",
+            "attributes": {
+              "day": {
+                "type": "String",
+                "required": false
+              },
+              "date": {
+                "type": "Long",
+                "required": false
+              },
+              "ip": {
+                "type": "Extension",
+                "name": "ipaddr",
+                "required": false
+              }
+            }
+          }
+        }
+      },
+      "INSERT": {
+        "appliesTo": {
+          "principalTypes": [
+            "Agent"
+          ],
+          "resourceTypes": [
+            "Table"
+          ],
+          "context": {
+            "type": "Record",
+            "attributes": {
+              "day": {
+                "type": "String",
+                "required": false
+              },
+              "date": {
+                "type": "Long",
+                "required": false
+              },
+              "ip": {
+                "type": "Extension",
+                "name": "ipaddr",
+                "required": false
+              }
+            }
+          }
+        }
+      },
+      "UPDATE": {
+        "appliesTo": {
+          "principalTypes": [
+            "Agent"
+          ],
+          "resourceTypes": [
+            "Table"
+          ],
+          "context": {
+            "type": "Record",
+            "attributes": {
+              "day": {
+                "type": "String",
+                "required": false
+              },
+              "date": {
+                "type": "Long",
+                "required": false
+              },
+              "ip": {
+                "type": "Extension",
+                "name": "ipaddr",
+                "required": false
+              }
+            }
+          }
+        }
+      },
+      "DELETE": {
+        "appliesTo": {
+          "principalTypes": [
+            "Agent"
+          ],
+          "resourceTypes": [
+            "Table"
+          ],
+          "context": {
+            "type": "Record",
+            "attributes": {
+              "day": {
+                "type": "String",
+                "required": false
+              },
+              "date": {
+                "type": "Long",
+                "required": false
+              },
+              "ip": {
+                "type": "Extension",
+                "name": "ipaddr",
+                "required": false
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

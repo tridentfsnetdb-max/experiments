@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "runs": 5,
+  "samples": 18180,
+  "checks": [
+    "payloads",
+    "denied read/write",
+    "protected backing data",
+    "cache counters",
+    "runtime cleanup"
+  ]
+}

@@ -1,0 +1,1 @@
+Shared notes: researcher can read and write; writer can read.

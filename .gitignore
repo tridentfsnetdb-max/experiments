@@ -1,0 +1,13 @@
+
+# Local generated files
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.log
+.env
+.env.*
+/authorization_demo/bin/
+/authorization_demo/lib/
+/authorization_demo/share/
+/demo/

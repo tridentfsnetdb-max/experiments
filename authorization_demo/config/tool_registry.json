@@ -1,0 +1,11 @@
+{
+  "bash": {
+    "sandbox": {
+      "enabled": true,
+      "shell": "bash",
+      "command_arg": "command",
+      "unshare_net": true,
+      "timeout": 30
+    }
+  }
+}

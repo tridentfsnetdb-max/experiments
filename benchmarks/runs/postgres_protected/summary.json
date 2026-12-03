@@ -1,0 +1,50 @@
+[
+  {
+    "mode": "native_acl",
+    "operation": "insert",
+    "count": 500,
+    "mean_ms": 1.926704044,
+    "p50_ms": 1.8686815,
+    "p95_ms": 2.133943
+  },
+  {
+    "mode": "native_acl",
+    "operation": "select",
+    "count": 500,
+    "mean_ms": 0.031482,
+    "p50_ms": 0.026389,
+    "p95_ms": 0.037694
+  },
+  {
+    "mode": "native_acl",
+    "operation": "update",
+    "count": 500,
+    "mean_ms": 2.01425057,
+    "p50_ms": 1.9869365,
+    "p95_ms": 2.264007
+  },
+  {
+    "mode": "scoped_fallback",
+    "operation": "insert",
+    "count": 500,
+    "mean_ms": 2.344699696,
+    "p50_ms": 2.324419,
+    "p95_ms": 2.573015
+  },
+  {
+    "mode": "scoped_fallback",
+    "operation": "select",
+    "count": 500,
+    "mean_ms": 0.40477406,
+    "p50_ms": 0.4001515,
+    "p95_ms": 0.457621
+  },
+  {
+    "mode": "scoped_fallback",
+    "operation": "update",
+    "count": 500,
+    "mean_ms": 2.6988233960000003,
+    "p50_ms": 2.680646,
+    "p95_ms": 3.006845
+  }
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "id": "qa_read_data",
+    "content": "permit(principal == Agent::\"agent_qa\", action == Action::\"read\", resource == Resource::\"data\");"
+  },
+  {
+    "id": "qa_scratch",
+    "content": "permit(principal == Agent::\"agent_qa\", action in [Action::\"read\", Action::\"write\"], resource == Resource::\"scratch\");"
+  },
+  {
+    "id": "deny_protected",
+    "content": "forbid(principal, action, resource == Resource::\"data/protected\");"
+  },
+  {
+    "id": "writer_output",
+    "content": "permit(principal, action == Action::\"write\", resource == Resource::\"output\") when { principal has role && principal.role == \"report_writer\" };"
+  },
+  {
+    "id": "qa_resolve_localhost",
+    "content": "permit(principal == Agent::\"agent_qa\", action == Action::\"resolve\", resource == Resource::\"network-egress\") when { context has domain && context.domain == \"localhost\" };"
+  },
+  {
+    "id": "qa_connect_http",
+    "content": "permit(principal == Agent::\"agent_qa\", action == Action::\"connect\", resource == Resource::\"network-egress\") when { context has destination_ip && context.destination_ip.isInRange(ip(\"127.0.0.1/32\")) && context has destination_port && context.destination_port == __HTTP_PORT__ && context has protocol && context.protocol == \"tcp\" };"
+  },
+  {
+    "id": "writer_reports",
+    "content": "permit(principal, action in [Action::\"SELECT\", Action::\"INSERT\", Action::\"UPDATE\"], resource == Table::\"public.reports\") when { principal has role && principal.role == \"report_writer\" };"
+  }
+]

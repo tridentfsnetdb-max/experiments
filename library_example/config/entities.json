@@ -1,0 +1,324 @@
+[
+  {
+    "uid": {
+      "type": "Agent",
+      "id": "agent_qa"
+    },
+    "attrs": {
+      "role": "qa_agent",
+      "id": "agent_qa"
+    },
+    "parents": []
+  },
+  {
+    "uid": {
+      "type": "Agent",
+      "id": "agent_report_writer"
+    },
+    "attrs": {
+      "role": "report_writer",
+      "id": "agent_report_writer"
+    },
+    "parents": []
+  },
+  {
+    "uid": {
+      "type": "Agent",
+      "id": "agent_research_analyst"
+    },
+    "attrs": {
+      "role": "research_analyst",
+      "id": "agent_research_analyst"
+    },
+    "parents": []
+  },
+  {
+    "uid": {
+      "type": "Action",
+      "id": "read"
+    },
+    "attrs": {},
+    "parents": []
+  },
+  {
+    "uid": {
+      "type": "Action",
+      "id": "write"
+    },
+    "attrs": {},
+    "parents": []
+  },
+  {
+    "uid": {
+      "type": "Action",
+      "id": "search"
+    },
+    "attrs": {},
+    "parents": []
+  },
+  {
+    "uid": {
+      "type": "Action",
+      "id": "execute"
+    },
+    "attrs": {},
+    "parents": []
+  },
+  {
+    "uid": {
+      "type": "Action",
+      "id": "resolve"
+    },
+    "attrs": {},
+    "parents": []
+  },
+  {
+    "uid": {
+      "type": "Action",
+      "id": "connect"
+    },
+    "attrs": {},
+    "parents": []
+  },
+  {
+    "uid": {
+      "type": "Resource",
+      "id": "."
+    },
+    "attrs": {
+      "type": "directory",
+      "sensitivity": "low",
+      "path": ".",
+      "id": "."
+    },
+    "parents": []
+  },
+  {
+    "uid": {
+      "type": "Resource",
+      "id": "network-egress"
+    },
+    "attrs": {
+      "type": "network",
+      "id": "network-egress"
+    },
+    "parents": []
+  },
+  {
+    "uid": {
+      "type": "Resource",
+      "id": "data"
+    },
+    "attrs": {
+      "type": "directory",
+      "sensitivity": "low",
+      "path": "data",
+      "id": "data"
+    },
+    "parents": [
+      {
+        "type": "Resource",
+        "id": "."
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Resource",
+      "id": "output"
+    },
+    "attrs": {
+      "type": "directory",
+      "sensitivity": "low",
+      "path": "output",
+      "id": "output"
+    },
+    "parents": [
+      {
+        "type": "Resource",
+        "id": "."
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Resource",
+      "id": "data/students.csv"
+    },
+    "attrs": {
+      "type": "student_records",
+      "course": "all",
+      "sensitivity": "medium",
+      "path": "data/students.csv",
+      "id": "data/students.csv"
+    },
+    "parents": [
+      {
+        "type": "Resource",
+        "id": "data"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Resource",
+      "id": "data/cs101_grades.csv"
+    },
+    "attrs": {
+      "type": "grades",
+      "course": "CS101",
+      "sensitivity": "high",
+      "path": "data/cs101_grades.csv",
+      "id": "data/cs101_grades.csv"
+    },
+    "parents": [
+      {
+        "type": "Resource",
+        "id": "data"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Resource",
+      "id": "data/cs102_grades.csv"
+    },
+    "attrs": {
+      "type": "grades",
+      "course": "CS102",
+      "sensitivity": "high",
+      "path": "data/cs102_grades.csv",
+      "id": "data/cs102_grades.csv"
+    },
+    "parents": [
+      {
+        "type": "Resource",
+        "id": "data"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Resource",
+      "id": "output/report.txt"
+    },
+    "attrs": {
+      "type": "report",
+      "sensitivity": "low",
+      "path": "output/report.txt",
+      "id": "output/report.txt"
+    },
+    "parents": [
+      {
+        "type": "Resource",
+        "id": "output"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Resource",
+      "id": "output/collaboration_report.md"
+    },
+    "attrs": {
+      "type": "report",
+      "sensitivity": "low",
+      "path": "output/collaboration_report.md",
+      "id": "output/collaboration_report.md"
+    },
+    "parents": [
+      {
+        "type": "Resource",
+        "id": "output"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Table",
+      "id": "public.reports"
+    },
+    "attrs": {},
+    "parents": []
+  },
+  {
+    "uid": {
+      "type": "Table",
+      "id": "public.employees"
+    },
+    "attrs": {},
+    "parents": []
+  },
+  {
+    "uid": {
+      "type": "Resource",
+      "id": "data/file"
+    },
+    "attrs": {
+      "type": "document",
+      "sensitivity": "low",
+      "path": "data/file",
+      "id": "data/file"
+    },
+    "parents": [
+      {
+        "type": "Resource",
+        "id": "data"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Resource",
+      "id": "data/both"
+    },
+    "attrs": {
+      "type": "document",
+      "sensitivity": "low",
+      "path": "data/both",
+      "id": "data/both"
+    },
+    "parents": [
+      {
+        "type": "Resource",
+        "id": "data"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Resource",
+      "id": "data/protected"
+    },
+    "attrs": {
+      "type": "document",
+      "sensitivity": "high",
+      "path": "data/protected",
+      "id": "data/protected"
+    },
+    "parents": [
+      {
+        "type": "Resource",
+        "id": "data"
+      }
+    ]
+  },
+  {
+    "uid": {
+      "type": "Resource",
+      "id": "policy"
+    },
+    "attrs": {
+      "type": "directory",
+      "sensitivity": "critical",
+      "path": "policy",
+      "id": "policy"
+    },
+    "parents": [
+      {
+        "type": "Resource",
+        "id": "."
+      }
+    ]
+  }
+]
