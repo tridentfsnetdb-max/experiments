@@ -1,0 +1,7 @@
+{
+  "settings": {
+    "runs": 5,
+    "operations": 100
+  },
+  "mode": "protected"
+}

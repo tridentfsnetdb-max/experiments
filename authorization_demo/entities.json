@@ -1,0 +1,182 @@
+[
+  {
+    "uid": {
+      "type": "Agent",
+      "id": "researcher"
+    },
+    "attrs": {
+      "role": "researcher",
+      "department": "research",
+      "clearance": 2
+    },
+    "parents": []
+  },
+  {
+    "uid": {
+      "type": "Agent",
+      "id": "writer"
+    },
+    "attrs": {
+      "role": "writer",
+      "department": "publishing",
+      "clearance": 1
+    },
+    "parents": []
+  },
+  {
+    "uid": {
+      "type": "Resource",
+      "id": "."
+    },
+    "attrs": {
+      "kind": "directory",
+      "department": "system",
+      "classification": 0
+    },
+    "parents": []
+  },
+  {
+    "uid": {
+      "type": "Resource",
+      "id": "data"
+    },
+    "attrs": {
+      "kind": "directory",
+      "department": "system",
+      "classification": 0
+    },
+    "parents": []
+  },
+  {
+    "uid": {
+      "type": "Resource",
+      "id": "data/file1.txt"
+    },
+    "attrs": {
+      "kind": "shared_notes",
+      "department": "research",
+      "classification": 1
+    },
+    "parents": []
+  },
+  {
+    "uid": {
+      "type": "Resource",
+      "id": "data/file2.txt"
+    },
+    "attrs": {
+      "kind": "reference",
+      "department": "research",
+      "classification": 2
+    },
+    "parents": []
+  },
+  {
+    "uid": {
+      "type": "Resource",
+      "id": "data/file3.txt"
+    },
+    "attrs": {
+      "kind": "report",
+      "department": "publishing",
+      "classification": 1
+    },
+    "parents": []
+  },
+  {
+    "uid": {
+      "type": "Resource",
+      "id": "scratch"
+    },
+    "attrs": {
+      "kind": "scratch",
+      "department": "system",
+      "classification": 0
+    },
+    "parents": []
+  },
+  {
+    "uid": {
+      "type": "Resource",
+      "id": "output"
+    },
+    "attrs": {
+      "kind": "output",
+      "department": "system",
+      "classification": 0
+    },
+    "parents": []
+  },
+  {
+    "uid": {
+      "type": "Resource",
+      "id": "inputs"
+    },
+    "attrs": {
+      "kind": "input",
+      "department": "system",
+      "classification": 0
+    },
+    "parents": []
+  },
+  {
+    "uid": {
+      "type": "Resource",
+      "id": "scratch/protected"
+    },
+    "attrs": {
+      "kind": "blocked",
+      "department": "system",
+      "classification": 0
+    },
+    "parents": []
+  },
+  {
+    "uid": {
+      "type": "Resource",
+      "id": "inputs/blocked"
+    },
+    "attrs": {
+      "kind": "blocked",
+      "department": "system",
+      "classification": 0
+    },
+    "parents": []
+  },
+  {
+    "uid": {
+      "type": "Table",
+      "id": "public.employees"
+    },
+    "attrs": {},
+    "parents": []
+  },
+  {
+    "uid": {
+      "type": "Table",
+      "id": "public.reports"
+    },
+    "attrs": {},
+    "parents": []
+  },
+  {
+    "uid": {
+      "type": "Table",
+      "id": "public.payroll"
+    },
+    "attrs": {},
+    "parents": []
+  },
+  {
+    "uid": {
+      "type": "Resource",
+      "id": "scratch/forbidden-directory"
+    },
+    "attrs": {
+      "kind": "blocked",
+      "department": "system",
+      "classification": 0
+    },
+    "parents": []
+  }
+]

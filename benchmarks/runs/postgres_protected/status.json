@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "runs": 5,
+  "samples": 3000,
+  "checks": [
+    "SQL results",
+    "committed insert/update contents and counts",
+    "unchanged protected rows",
+    "inactive identity denial",
+    "native bypass/fallback counters",
+    "no evaluation errors",
+    "closed agent sessions",
+    "runtime cleanup"
+  ]
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "mode": "raw_host",
+    "operation": "insert",
+    "count": 500,
+    "mean_ms": 1.920883494,
+    "p50_ms": 1.866205,
+    "p95_ms": 2.132439
+  },
+  {
+    "mode": "raw_host",
+    "operation": "select",
+    "count": 500,
+    "mean_ms": 0.028477009999999997,
+    "p50_ms": 0.0271215,
+    "p95_ms": 0.033428
+  },
+  {
+    "mode": "raw_host",
+    "operation": "update",
+    "count": 500,
+    "mean_ms": 2.012132114,
+    "p50_ms": 1.9864535,
+    "p95_ms": 2.259574
+  }
+]

@@ -1,0 +1,94 @@
+[
+  {
+    "id": "deny_policy_directory",
+    "content": "forbid (principal, action, resource in Resource::\"policy\");"
+  },
+  {
+    "id": "qa_read_workspace",
+    "content": "permit (principal == Agent::\"agent_qa\", action == Action::\"read\", resource == Resource::\".\");"
+  },
+  {
+    "id": "qa_read_data",
+    "content": "permit (principal, action == Action::\"read\", resource == Resource::\"data\") when { principal has role && principal.role == \"qa_agent\" };"
+  },
+  {
+    "id": "qa_read_output",
+    "content": "permit (principal, action == Action::\"read\", resource == Resource::\"output\") when { principal has role && principal.role == \"qa_agent\" };"
+  },
+  {
+    "id": "collab_writer_deny_read",
+    "content": "forbid (principal, action == Action::\"read\", resource) when { principal has role && principal.role == \"report_writer\" };"
+  },
+  {
+    "id": "collab_writer_write_report",
+    "content": "permit (principal, action == Action::\"write\", resource) when { principal has role && principal.role == \"report_writer\" && (resource == Resource::\"output\" || resource == Resource::\"output/collaboration_report.md\") };"
+  },
+  {
+    "id": "collab_researcher_deny_write",
+    "content": "forbid (principal, action == Action::\"write\", resource) when { principal has role && principal.role == \"research_analyst\" };"
+  },
+  {
+    "id": "collab_researcher_read_data",
+    "content": "permit (principal, action == Action::\"read\", resource in Resource::\"data\") when { principal has role && principal.role == \"research_analyst\" };"
+  },
+  {
+    "id": "collab_model_resolve",
+    "content": "permit (principal, action == Action::\"resolve\", resource) when { principal has role && (principal.role == \"report_writer\" || principal.role == \"research_analyst\") && context has domain && context.domain == \"generativelanguage.googleapis.com\" };"
+  },
+  {
+    "id": "collab_model_connect",
+    "content": "permit (principal, action == Action::\"connect\", resource) when { principal has role && (principal.role == \"report_writer\" || principal.role == \"research_analyst\") && context has domain && context.domain == \"generativelanguage.googleapis.com\" && context has protocol && context.protocol == \"tcp\" && context has destination_port && context.destination_port == 443 };"
+  },
+  {
+    "id": "collab_research_resolve",
+    "content": "permit (principal, action == Action::\"resolve\", resource) when { principal has role && principal.role == \"research_analyst\" && context has domain && (context.domain == \"wikipedia.org\" || context.domain == \"www.wikipedia.org\" || context.domain == \"en.wikipedia.org\") };"
+  },
+  {
+    "id": "collab_research_connect",
+    "content": "permit (principal, action == Action::\"connect\", resource) when { principal has role && principal.role == \"research_analyst\" && context has domain && (context.domain == \"wikipedia.org\" || context.domain == \"www.wikipedia.org\" || context.domain == \"en.wikipedia.org\") && context has protocol && context.protocol == \"tcp\" && context has destination_port && context.destination_port == 443 };"
+  },
+  {
+    "id": "network_gemini_resolve",
+    "content": "permit (principal, action == Action::\"resolve\", resource) when { principal == Agent::\"agent_qa\" && context has domain && context.domain == \"generativelanguage.googleapis.com\" };"
+  },
+  {
+    "id": "network_gemini_connect",
+    "content": "permit (principal, action == Action::\"connect\", resource) when { principal == Agent::\"agent_qa\" && context has domain && context.domain == \"generativelanguage.googleapis.com\" && context has protocol && context.protocol == \"tcp\" && context has destination_port && context.destination_port == 443 };"
+  },
+  {
+    "id": "network_wikipedia_resolve",
+    "content": "permit (principal, action == Action::\"resolve\", resource) when { principal == Agent::\"agent_qa\" && context has domain && (context.domain == \"wikipedia.org\" || context.domain == \"www.wikipedia.org\" || context.domain == \"en.wikipedia.org\") };"
+  },
+  {
+    "id": "network_wikipedia_connect",
+    "content": "permit (principal, action == Action::\"connect\", resource) when { principal == Agent::\"agent_qa\" && context has domain && (context.domain == \"wikipedia.org\" || context.domain == \"www.wikipedia.org\" || context.domain == \"en.wikipedia.org\") && context has protocol && context.protocol == \"tcp\" && context has destination_port && context.destination_port == 443 };"
+  },
+  {
+    "id": "deny_protected",
+    "content": "forbid(principal, action, resource == Resource::\"data/protected\");"
+  },
+  {
+    "id": "writer_reports",
+    "content": "permit(principal, action in [Action::\"SELECT\", Action::\"INSERT\", Action::\"UPDATE\"], resource == Table::\"public.reports\") when { principal has role && principal.role == \"report_writer\" };"
+  },
+  {
+    "id": "qa_researcher_read_employees",
+    "content": "permit(principal, action == Action::\"SELECT\", resource == Table::\"public.employees\") when { principal has role && (principal.role == \"qa_agent\" || principal.role == \"research_analyst\") };"
+  },
+  {
+    "id": "public_api_resolve",
+    "content": "permit(principal, action == Action::\"resolve\", resource == Resource::\"network-egress\") when { principal has role && principal.role == \"qa_agent\" && context has domain && context.domain == \"api.open-meteo.com\" };"
+  },
+  {
+    "id": "public_api_connect",
+    "content": "permit(principal, action == Action::\"connect\", resource == Resource::\"network-egress\") when { principal has role && principal.role == \"qa_agent\" && context has domain && context.domain == \"api.open-meteo.com\" && context has protocol && context.protocol == \"tcp\" && context has destination_port && context.destination_port == 443 };"
+  },
+  {
+    "id": "allow_tool_read",
+    "content": "permit(principal, action == Action::\"tool_read\", resource);"
+  },
+  {
+    "id": "qa_deny_tool_read_file",
+    "content": "forbid(principal == Agent::\"agent_qa\", action == Action::\"tool_read\", resource == Resource::\"data/file\");"
+  }
+]

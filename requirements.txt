@@ -1,0 +1,11 @@
+langchain
+langchain-community
+langchain-core
+langchain-openai
+langchain-google-genai
+langgraph
+fusepy
+mcp>=1.9,<2
+langchain-mcp-adapters>=0.1,<1
+psycopg[binary]>=3,<4
+sqlalchemy>=2,<3

@@ -1,0 +1,1 @@
+Reference notes: only researcher can read; neither agent can write.

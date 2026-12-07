@@ -1,0 +1,37 @@
+[
+  {
+    "run": 1,
+    "launch_ns": 13707554,
+    "child_initialization_ns": 249017991,
+    "invocation_entry_ns": 4973394,
+    "total": 267698939
+  },
+  {
+    "run": 2,
+    "launch_ns": 13643504,
+    "child_initialization_ns": 250007237,
+    "invocation_entry_ns": 5176774,
+    "total": 268827515
+  },
+  {
+    "run": 3,
+    "launch_ns": 13502357,
+    "child_initialization_ns": 249669836,
+    "invocation_entry_ns": 5038035,
+    "total": 268210228
+  },
+  {
+    "run": 4,
+    "launch_ns": 13662890,
+    "child_initialization_ns": 249593451,
+    "invocation_entry_ns": 5009853,
+    "total": 268266194
+  },
+  {
+    "run": 5,
+    "launch_ns": 13648191,
+    "child_initialization_ns": 257793868,
+    "invocation_entry_ns": 4981189,
+    "total": 276423248
+  }
+]

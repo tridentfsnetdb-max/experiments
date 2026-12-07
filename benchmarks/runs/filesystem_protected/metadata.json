@@ -1,0 +1,94 @@
+{
+  "settings": {
+    "runs": 5,
+    "operations": 100,
+    "payload_sizes": [
+      4096,
+      8192,
+      16384,
+      32768,
+      65536,
+      131072,
+      262144,
+      524288,
+      1048576
+    ],
+    "filesystem_cache_ttls": [
+      0,
+      2
+    ]
+  },
+  "mode": "protected",
+  "cache_stats": [
+    {
+      "run": 1,
+      "cache_ttl": 0,
+      "enabled": false,
+      "hits": 0,
+      "misses": 0
+    },
+    {
+      "run": 1,
+      "cache_ttl": 2,
+      "enabled": true,
+      "hits": 8471,
+      "misses": 22
+    },
+    {
+      "run": 2,
+      "cache_ttl": 2,
+      "enabled": true,
+      "hits": 8470,
+      "misses": 22
+    },
+    {
+      "run": 2,
+      "cache_ttl": 0,
+      "enabled": false,
+      "hits": 0,
+      "misses": 0
+    },
+    {
+      "run": 3,
+      "cache_ttl": 0,
+      "enabled": false,
+      "hits": 0,
+      "misses": 0
+    },
+    {
+      "run": 3,
+      "cache_ttl": 2,
+      "enabled": true,
+      "hits": 8471,
+      "misses": 22
+    },
+    {
+      "run": 4,
+      "cache_ttl": 2,
+      "enabled": true,
+      "hits": 8470,
+      "misses": 22
+    },
+    {
+      "run": 4,
+      "cache_ttl": 0,
+      "enabled": false,
+      "hits": 0,
+      "misses": 0
+    },
+    {
+      "run": 5,
+      "cache_ttl": 0,
+      "enabled": false,
+      "hits": 0,
+      "misses": 0
+    },
+    {
+      "run": 5,
+      "cache_ttl": 2,
+      "enabled": true,
+      "hits": 8471,
+      "misses": 22
+    }
+  ]
+}

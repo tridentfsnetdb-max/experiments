@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "runs": 5,
+  "samples": 9000,
+  "checks": [
+    "payloads",
+    "receiver counts",
+    "new/reused connections",
+    "denied destination",
+    "runtime cleanup"
+  ]
+}

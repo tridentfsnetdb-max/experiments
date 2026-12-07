@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "runs": 5,
+  "samples": 9090,
+  "checks": [
+    "payloads",
+    "temporary directory cleanup"
+  ]
+}

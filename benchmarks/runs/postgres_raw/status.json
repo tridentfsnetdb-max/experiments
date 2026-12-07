@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "runs": 5,
+  "samples": 1500,
+  "checks": [
+    "SQL results",
+    "committed contents/counts",
+    "zero external authorization requests",
+    "closed agent sessions",
+    "fixture cleanup"
+  ]
+}

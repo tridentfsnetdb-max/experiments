@@ -1,0 +1,26 @@
+{
+  "launch_ns": {
+    "mean_ms": 935.27567,
+    "median_ms": 932.193273,
+    "min_ms": 927.161467,
+    "max_ms": 950.080141
+  },
+  "child_initialization_ns": {
+    "mean_ms": 386.6553146,
+    "median_ms": 387.059336,
+    "min_ms": 383.960391,
+    "max_ms": 388.169584
+  },
+  "invocation_entry_ns": {
+    "mean_ms": 1.86119,
+    "median_ms": 1.847121,
+    "min_ms": 1.799842,
+    "max_ms": 1.945257
+  },
+  "total": {
+    "mean_ms": 1323.7921746,
+    "median_ms": 1321.909404,
+    "min_ms": 1312.968979,
+    "max_ms": 1338.196371
+  }
+}
